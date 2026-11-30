@@ -14,3 +14,10 @@ cargo test
 ```
 
 Part of the SigmaOS multi-repository component ecosystem.
+
+## Commands
+
+`sigmaos-website` — Static site/page builder.
+
+- `add/remove/list/get/render/index/name/path`
+- State persists under `$XDG_STATE_HOME/sigmaos/`.
