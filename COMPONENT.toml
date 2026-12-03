@@ -3,4 +3,4 @@ name = "SigmaOS-website"
 tier = 4
 description = "SigmaOS website & docs site generator"
 contracts = ['website-generator', 'static-site-compiler', 'asset-minifier']
-upstream_inspirations = ['https://github.com/omacom/website']
+upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/website']
