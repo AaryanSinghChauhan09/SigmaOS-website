@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: GPL-3.0-or-later
 //! SigmaOS-website — static site/page builder for SigmaOS docs.
 #![forbid(unsafe_code)]
 
