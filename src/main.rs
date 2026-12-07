@@ -13,7 +13,9 @@ fn state_path() -> PathBuf {
     let base = env::var_os("XDG_STATE_HOME")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            let mut p = env::var_os("HOME").map(PathBuf::from).unwrap_or_else(|| PathBuf::from("/tmp"));
+            let mut p = env::var_os("HOME")
+                .map(PathBuf::from)
+                .unwrap_or_else(|| PathBuf::from("/tmp"));
             p.push(".local/state");
             p
         });
@@ -64,7 +66,10 @@ fn main() {
         match args[0].as_str() {
             "add" => {
                 if args.len() < 3 {
-                    return Err("usage: sigmaos-website add <route> <title> [--body <text>|--file <path>]".into());
+                    return Err(
+                        "usage: sigmaos-website add <route> <title> [--body <text>|--file <path>]"
+                            .into(),
+                    );
                 }
                 let mut body = String::new();
                 let mut i = 3;
@@ -142,8 +147,9 @@ fn main() {
                 }
                 let mut s = load();
                 // Site::new is the only name setter; rebuild via json round-trip
-                let mut json: serde_json::Value = serde_json::from_str(&s.to_json().map_err(|e| e.to_string())?)
-                    .map_err(|e| e.to_string())?;
+                let mut json: serde_json::Value =
+                    serde_json::from_str(&s.to_json().map_err(|e| e.to_string())?)
+                        .map_err(|e| e.to_string())?;
                 json["name"] = serde_json::Value::String(args[1].clone());
                 s = Site::from_json(&json.to_string()).map_err(|e| e.to_string())?;
                 save(&s)?;

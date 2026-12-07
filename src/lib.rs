@@ -37,7 +37,11 @@ pub struct Page {
 }
 
 impl Page {
-    pub fn new(route: impl Into<String>, title: impl Into<String>, body: impl Into<String>) -> Result<Self, SiteError> {
+    pub fn new(
+        route: impl Into<String>,
+        title: impl Into<String>,
+        body: impl Into<String>,
+    ) -> Result<Self, SiteError> {
         let route = route.into();
         let title = title.into();
         if route.trim().is_empty() {
@@ -49,7 +53,11 @@ impl Page {
         if title.trim().is_empty() {
             return Err(SiteError::EmptyTitle);
         }
-        Ok(Self { route, title, body: body.into() })
+        Ok(Self {
+            route,
+            title,
+            body: body.into(),
+        })
     }
 }
 
@@ -62,7 +70,10 @@ pub struct Site {
 
 impl Site {
     pub fn new(name: impl Into<String>) -> Self {
-        Self { name: name.into(), pages: BTreeMap::new() }
+        Self {
+            name: name.into(),
+            pages: BTreeMap::new(),
+        }
     }
 
     pub fn name(&self) -> &str {
@@ -78,11 +89,15 @@ impl Site {
     }
 
     pub fn get(&self, route: &str) -> Result<&Page, SiteError> {
-        self.pages.get(route).ok_or_else(|| SiteError::NotFound(route.to_string()))
+        self.pages
+            .get(route)
+            .ok_or_else(|| SiteError::NotFound(route.to_string()))
     }
 
     pub fn remove(&mut self, route: &str) -> Result<Page, SiteError> {
-        self.pages.remove(route).ok_or_else(|| SiteError::NotFound(route.to_string()))
+        self.pages
+            .remove(route)
+            .ok_or_else(|| SiteError::NotFound(route.to_string()))
     }
 
     pub fn routes(&self) -> Vec<&str> {
@@ -149,7 +164,8 @@ mod tests {
     #[test]
     fn test_render_page_contains_title_aaa() {
         let mut s = Site::new("mysite");
-        s.add(Page::new("/about", "About Us", "<p>hi</p>").unwrap()).unwrap();
+        s.add(Page::new("/about", "About Us", "<p>hi</p>").unwrap())
+            .unwrap();
         let html = s.render_page("/about").unwrap();
         assert!(html.contains("<title>mysite — About Us</title>"));
         assert!(html.contains("<p>hi</p>"));
