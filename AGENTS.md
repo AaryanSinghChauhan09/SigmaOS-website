@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-SigmaOS-website
+# AGENTS.md — SigmaOS-website
 
 Machine-readable rules for AI agents working in this repository.
 
