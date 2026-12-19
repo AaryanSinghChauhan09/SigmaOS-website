@@ -1,6 +1,6 @@
 ---
 name: sigmaos-website-maintenance
-description: Maintain SigmaOS-website (system): SigmaOS website & docs site generator
+description: "Maintain SigmaOS-website (system): SigmaOS website & docs site generator"
 ---
 
 # SigmaOS-website Maintenance & Parity Skill
