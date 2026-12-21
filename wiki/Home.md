@@ -4,7 +4,7 @@ SigmaOS website & docs site generator
 
 ## Overview
 
-`SigmaOS-website` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-website` — SigmaOS website & docs site generator. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
