@@ -2,6 +2,7 @@
 name = "SigmaOS-website"
 tier = 4
 description = "SigmaOS website & docs site generator"
+language = "rust"
 license = "GPL-3.0-or-later"
 contracts = ['website-generator', 'static-site-compiler', 'asset-minifier']
 upstream_inspirations = ['https://github.com/AaryanSinghChauhan09/website']
@@ -12,3 +13,4 @@ depends_on = ["SigmaOS-system"]
 
 [maturity]
 status = "Implemented"
+test_evidence = "component-ci workflow runs fmt/clippy/build/test"
