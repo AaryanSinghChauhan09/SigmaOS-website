@@ -1,9 +1,9 @@
 # SigmaOS-website
 
 - **Description:** SigmaOS website & docs site generator
-- **Language:** Rust · **Maturity:** implemented
+- **Language:** Rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~364 non-empty LOC
-- **Tests:** none detected
+- **Tests:** inline/unit tests detected
 - **Depends on:** `SigmaOS-system`
 
 ## CLI
